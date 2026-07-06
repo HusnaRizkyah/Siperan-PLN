@@ -1,0 +1,29 @@
+# fly.toml file generated for pln-baper
+
+app = "pln-baper"
+primary_region = "sin" # Anda bisa ganti ke region terdekat, misal: "sin" (Singapura), "hkg" (Hong Kong)
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_ENV = "production"
+  APP_DEBUG = "false"
+  LOG_CHANNEL = "stderr"
+  LOG_LEVEL = "info"
+  SESSION_DRIVER = "database"
+  CACHE_STORE = "database"
+  QUEUE_CONNECTION = "database"
+  DB_CONNECTION = "mysql" # atau "pgsql" jika Anda memilih Postgres
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256

@@ -1,0 +1,52 @@
+services:
+  # Laravel Web Service
+  - type: web
+    name: siperan-pln
+    env: docker
+    repo: repo: https://github.com/USERNAME/siperan-pln # Ganti jika URL repo Anda berbeda
+    region: singapore # Pilihan: frankfurt, ohio, oregon, singapore
+    plan: free # Pilihan: free, starter, standard, dll.
+    branch: master # Ganti jika branch utama Anda bukan master
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true # Render akan generate APP_KEY secara otomatis
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: mysql # atau mysql, sesuaikan dengan database Anda
+      - key: DB_HOST
+        fromService:
+          type: pserv
+          name: siperan-pln # Sesuaikan dengan nama database service Anda
+          property: host
+      - key: DB_PORT
+        fromService:
+          type: pserv
+          name: siperan-pln
+          property: port
+      - key: DB_DATABASE
+        fromService:
+          type: pserv
+          name: siperan-pln-db
+          property: database
+      - key: DB_USERNAME
+        fromService:
+          type: pserv
+          name: siperan-pln-db
+          property: user
+      - key: DB_PASSWORD
+        fromService:
+          type: pserv
+          name: siperan-pln-db
+          property: password
+
+  # Database Service (PostgreSQL direkomendasikan)
+  - type: pserv
+    name: siperan-pln-db
+    env: postgres
+    region: singapore
+    plan: free
